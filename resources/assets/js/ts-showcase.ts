@@ -73,7 +73,12 @@ export interface Settings {
   apiEndpoint: string;
 }
 
-/** Returns a new settings object with the given fields overridden. */
+/**
+ * Returns a new settings object with the given fields overridden.
+ *
+ * @param current The settings to start from.
+ * @param patch   The fields to override.
+ */
 export function updateSettings(current: Settings, patch: Partial<Settings>): Readonly<Settings> {
   return Object.freeze({ ...current, ...patch });
 }

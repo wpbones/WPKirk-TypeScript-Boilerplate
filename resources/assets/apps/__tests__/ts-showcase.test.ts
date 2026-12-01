@@ -23,7 +23,7 @@ describe('collect (generic groupBy)', () => {
   });
 
   it('returns an empty object for empty input', () => {
-    expect(collect([], (_: unknown) => 'x')).toEqual({});
+    expect(collect([], () => 'x')).toEqual({});
   });
 });
 
@@ -31,10 +31,12 @@ describe('isPluginInfo (type guard)', () => {
   it('accepts a well-shaped object', () => {
     const value: unknown = { name: 'WPK', version: '1', author: 'gf' };
     expect(isPluginInfo(value)).toBe(true);
+    let name: string | undefined;
     if (isPluginInfo(value)) {
       const narrowed: PluginInfo = value; // compile-time check that the guard narrowed
-      expect(narrowed.name).toBe('WPK');
+      name = narrowed.name;
     }
+    expect(name).toBe('WPK');
   });
 
   it('rejects null, arrays, and partial shapes', () => {
